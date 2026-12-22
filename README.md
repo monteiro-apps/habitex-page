@@ -8,4 +8,4 @@ Site de https://habitexapp.com.br, publicado pelo GitHub Pages a partir da branc
 
 ## Formulário "Me avise"
 
-A seção `#aviso` fica escondida (`hidden`) até a nova Política de Privacidade ser publicada e o endereço da planilha entrar em `data-planilha`. Ao ligar, tirar o `hidden` e trocar o selo "Em breve na App Store" pelo link para `#aviso`.
+A seção `#aviso` envia o e-mail para um Apps Script (`data-planilha`), que grava numa planilha privada no Google Drive. Para trocar a planilha, implante o script nela e troque o endereço em `data-planilha`.
