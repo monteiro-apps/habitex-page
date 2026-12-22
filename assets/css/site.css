@@ -435,6 +435,12 @@ a.hx-loja--breve:hover { background: var(--lavanda); }
 .hx-campo button { min-height: 50px; padding: 10px 22px; border: 0; border-radius: 14px; background: var(--grafite); color: var(--branco); font: 700 16px var(--font-body); cursor: pointer; }
 .hx-campo button:disabled { opacity: .7; cursor: default; }
 #aviso-status { margin-top: 10px; font-size: 14px; }
+#aviso-status.hx-erro { font-size: 16px; font-weight: 700; color: var(--branco); }
+.hx-pronto { display: flex; align-items: center; gap: 18px; padding: 24px; border-radius: 20px; background: var(--branco); color: var(--texto-corpo); outline: none; }
+.hx-pronto svg { flex: none; width: 56px; height: 56px; padding: 12px; border-radius: 50%; background: var(--roxo); color: var(--branco); }
+.hx-pronto > div { min-width: 0; }
+.hx-pronto h3 { margin-bottom: 6px; font-size: 22px; text-wrap: balance; }
+.hx-pronto b { color: var(--grafite); overflow-wrap: anywhere; }
 .hx-mel { position: absolute; left: -9999px; }
 
 .hx-legal { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px 22px; font-size: 13px; color: var(--ardosia); }
@@ -467,6 +473,7 @@ a.hx-loja--breve:hover { background: var(--lavanda); }
   .hx-planos h2 em { display: block; }
   .hx-aviso-lista { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .hx-campo { flex-direction: column; }
+  .hx-pronto { flex-direction: column; text-align: center; }
   .hx-campo input { flex: none; width: 100%; }
   .hx-legal { padding: 0 20px 24px; text-align: center; }
   .hx-qr { display: none; } /* no celular o QR não faz sentido */

@@ -11,7 +11,11 @@
   <meta property="og:description" content="Hábitos, lembretes e notas num app só, para você cumprir o que combinou consigo. Grátis para baixar e sem anúncios.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://habitexapp.com.br/">
-  <meta property="og:image" content="https://habitexapp.com.br/assets/img/loja-01-lembretes.jpg">
+  <meta property="og:image" content="https://habitexapp.com.br/assets/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Habitex: já desistiu de outros apps de hábitos? Este dá o empurrão que faltava.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="pt_BR">
   <script type="application/ld+json">
 {
@@ -42,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=1">
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
 <body class="hx-pagina">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -148,6 +152,7 @@
         <h2 id="aviso-titulo">Usa iPhone? Eu te aviso.</h2>
         <p>Deixe o seu e-mail e receba uma mensagem quando o Habitex chegar à App Store.</p>
       </div>
+      <div>
       <form id="form-aviso" data-planilha="https://script.google.com/macros/s/AKfycbxaC9IKlyE0jpPLBGT9jR_Tvm9dkoDxySw5drR8Jt2a7rgglW_3JyXzAMfw03UVahkI/exec" method="post" novalidate>
         <input type="hidden" name="pagina" value="habitex">
         <input type="text" name="_honey" class="hx-mel" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -158,6 +163,14 @@
         </div>
         <p id="aviso-status" role="status">Uso o seu e-mail só para esse aviso e apago depois. <a href="https://monteiro-apps.github.io/habitex-legal/privacidade/">Política de Privacidade</a></p>
       </form>
+      <div id="aviso-pronto" class="hx-pronto" tabindex="-1" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5.5 12.5 4.2 4.2 8.8-9.2"/></svg>
+        <div>
+          <h3>Pronto, você está na lista!</h3>
+          <p>Quando o Habitex chegar à App Store, eu aviso em <b id="aviso-para"></b>.</p>
+        </div>
+      </div>
+      </div>
     </section>
   </main>
 
@@ -175,24 +188,29 @@
         var campo = form.email, botao = form.querySelector('button');
         if (!campo.value.trim() || !campo.checkValidity()) {
           status.textContent = 'Confira o e-mail, por favor.';
+          status.className = 'hx-erro';
           campo.focus();
           return;
         }
         var falhou = function () {
           status.textContent = 'Não deu para enviar agora. Tente de novo daqui a pouco.';
+          status.className = 'hx-erro';
           botao.disabled = false;
         };
         var planilha = form.getAttribute('data-planilha');
         if (!planilha) return falhou();
         botao.disabled = true;
         status.textContent = 'Enviando...';
+        status.className = '';
         fetch(planilha, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
           .then(function (r) { return r.json(); })
           .then(function (d) {
             if (!d.ok) throw new Error('falha');
-            status.textContent = 'Pronto! Eu te aviso quando o Habitex chegar à App Store.';
-            form.reset();
-            botao.disabled = false;
+            var pronto = document.getElementById('aviso-pronto');
+            document.getElementById('aviso-para').textContent = campo.value.trim();
+            form.hidden = true;
+            pronto.hidden = false;
+            pronto.focus();
             if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'habitex-avise-enviado', event: true });
           })
           .catch(falhou);
